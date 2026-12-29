@@ -1,7 +1,6 @@
 from django.urls import path
 
 from . import views
-from users.views import ProfileEditView, ProfileView
 
 app_name = 'blog'
 
@@ -41,12 +40,12 @@ urlpatterns = [
     ),
     path(
         'profile/edit/',
-        ProfileEditView.as_view(),
+        views.ProfileEditView.as_view(),
         name='edit_profile'
     ),
     path(
         'profile/<str:username>/',
-        ProfileView.as_view(),
+        views.ProfileView.as_view(),
         name='profile'
     ),
 ]

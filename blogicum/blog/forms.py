@@ -7,7 +7,6 @@ from .moderation import is_toxic
 
 
 class PostForm(forms.ModelForm):
-
     class Meta:
         model = Post
         fields = (
@@ -27,7 +26,6 @@ class PostForm(forms.ModelForm):
 
 
 class CommentForm(forms.ModelForm):
-
     class Meta:
         model = Comment
         fields = ('text', )

@@ -95,7 +95,7 @@ class Post(PublishedCreatedModel):
         return self.title[:MAX_TITLE_LENGTH]
 
 
-class Comment(PublishedCreatedModel):
+class Comment(models.Model):
     post = models.ForeignKey(
         Post,
         on_delete=models.CASCADE,
@@ -109,6 +109,10 @@ class Comment(PublishedCreatedModel):
         verbose_name='Автор комментария',
     )
     text = models.TextField('Текст комментария')
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Добавлено'
+    )
 
     class Meta:
         ordering = ('created_at',)
